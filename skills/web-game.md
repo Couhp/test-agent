@@ -102,6 +102,15 @@ Use primitive geometries with labeled materials:
 - **Phaser**: Use a dedicated `UIScene` running in parallel (`this.scene.launch('UIScene')`)
 - **Three.js**: Use an HTML overlay div with CSS positioning, or a secondary orthographic camera scene
 
+### 2D Popup Rules (Phaser)
+- **All interactive popups must be rendered on the Phaser canvas** — never use raw HTML `<div>` overlays for in-game popups (building info, order boards, dialogs, banners)
+- Use a dedicated `UIScene` running alongside `GameScene` (`this.scene.launch('UIScene')`) for all popup rendering
+- **Block pointer event passthrough**: when any popup is open, show a full-screen transparent `Rectangle` with `.setInteractive()` at a depth below the popup — this prevents any pointer events from reaching the world scene behind it
+- Popup buttons: use `Phaser.GameObjects.Rectangle` + `Phaser.GameObjects.Text` grouped inside a `Container`, wired with `pointerdown/over/out` for click and hover states
+- All popup elements must have `.setScrollFactor(0)` (or be inside a Container that has it) so they stay fixed to the screen regardless of camera movement
+- Persistent HUD elements (currency bar, building toolbar) **may** use HTML DOM with `pointer-events: none` since they are display-only and never interactive from within the canvas
+- Never call `document.getElementById` for anything that is a popup or interactive dialog
+
 ### Audio
 - **Phaser**: `this.sound.add('key')`, use Web Audio API via Phaser's sound manager
 - **Three.js**: Use `THREE.AudioListener` attached to camera, `THREE.Audio` for global sounds, `THREE.PositionalAudio` for 3D sounds

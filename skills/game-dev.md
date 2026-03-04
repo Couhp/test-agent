@@ -260,3 +260,33 @@ Then ask:
 - Never mark a mechanic as done until the user confirms all its tests pass.
 - If a mechanic requires changes to more than 3 files, flag it before starting:
   > "This will touch [N] files. Confirm you want to proceed."
+
+
+---
+
+## Dev Tools
+
+### Thumbnail Generator (`tools/gen-thumbnails.js`)
+
+Generates AI building thumbnail images using **Gemini Imagen 3** and saves them to `public/thumbnails/`. The game's building menu uses these images automatically, falling back to colored swatches if not present.
+
+**Setup (one-time):**
+1. Copy `.env.example` to `.env`
+2. Set `GEMINI_API_KEY` in `.env` (get a key at https://aistudio.google.com/app/apikey)
+3. `.env` is gitignored  the key is never exposed to the game or committed
+
+**Usage:**
+```bash
+npm run gen:thumbnails                               # all buildings
+node tools/gen-thumbnails.js barn well chicken_coop  # specific buildings
+```
+
+**Adding thumbnails for a new building:** add an entry to `BUILDINGS` in `tools/gen-thumbnails.js`:
+```js
+my_building: {
+  name: 'My Building',
+  prompt: 'pixel art farm game icon, [describe it], top-down 3/4 view, warm colors, flat design, 128x128, no background',
+},
+```
+
+**Security:** `GEMINI_API_KEY` is only read by Node.js scripts in `tools/`. It is never imported into `src/` and never bundled into the game.

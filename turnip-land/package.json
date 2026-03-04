@@ -1,0 +1,21 @@
+{
+  "name": "turnip-land",
+  "version": "1.0.0",
+  "description": "A 2D farm simulation game",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "gen:images": "node tools/gen-image.js",
+    "gen:icons": "node tools/gen-image.js --type icon",
+    "gen:background": "node tools/gen-image.js --type background",
+    "gen:characters": "node tools/gen-image.js --type character"
+  },
+  "dependencies": {
+    "phaser": "^3.80.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

@@ -15,6 +15,9 @@ Ask the user (or read from context):
 
 Accept free-form text. Do not pre-fill answers for the user.
 
+**If a design document already exists** in `docs/design/`, read it first and ask:
+> "I found an existing design document. Do you want to: (A) Update it with new mechanics, (B) Modify existing mechanics, or (C) Start fresh?"
+
 ---
 
 ### Step 2 — Decompose into Mechanics and Config
@@ -154,6 +157,52 @@ After saving, tell the user:
 
 ---
 
+### Step 6 — Runtime Update (During Development)
+
+**Trigger:** When any mechanic is changed, added, or removed during implementation (via `/game-dev` or direct code changes), the design document MUST be updated to stay in sync.
+
+**Process:**
+
+1. **Identify the change type:**
+   - `ADDED` — New mechanic not in original design
+   - `MODIFIED` — Existing mechanic behaviour changed
+   - `REMOVED` — Mechanic deleted or marked WON'T
+   - `CONFIG_CHANGED` — Config value adjusted (default, range, or type)
+
+2. **Update the design document:**
+   - Add/modify the mechanic in the Mechanics table
+   - Update related Config Values section
+   - Add new Edge Cases if the change affects boundaries
+   - Update Mechanic Interactions if dependencies changed
+
+3. **Add a changelog entry** at the bottom of the document:
+
+```markdown
+---
+
+## Changelog
+
+| Date | Change Type | Mechanic | Description |
+|------|-------------|----------|-------------|
+| [date] | MODIFIED | M05 | Well no longer produces items; now provides 10% speed boost per well |
+| [date] | CONFIG_CHANGED | M05 | Added `WELL_SPEED_FACTOR = 0.9` constant |
+| [date] | ADDED | M21 | New mechanic for tutorial system |
+```
+
+4. **Update the document status:**
+   - Change `**Status:** Draft` to `**Status:** In Development`
+   - After all mechanics pass testing: `**Status:** Verified`
+
+**Example update command:**
+When the user says "change the well to give speed boost instead of producing water", automatically:
+1. Read the existing design doc
+2. Find M05 (Well mechanic)
+3. Update the mechanic description, config values, and edge cases
+4. Add changelog entry
+5. Save the updated document
+
+---
+
 ## Rules
 
 - Never invent mechanics the user didn't describe or confirm.
@@ -161,3 +210,7 @@ After saving, tell the user:
 - Always use the exact mechanic IDs (M01, M02…) and edge case IDs (E01, E02…) so the developer can cross-reference.
 - If the user says a mechanic is out of scope, add it to the "Out of Scope" section — do not silently drop it.
 - Config table defaults should be reasonable starting values for a playable prototype — not placeholder zeros.
+- **Always update the design document when implementing mechanic changes** — the doc is the source of truth.
+- **Preserve mechanic IDs** — when modifying M05, keep it as M05; do not renumber.
+- **New mechanics get the next available ID** — if M01-M20 exist, new mechanic is M21.
+- **Log every change in the Changelog** — this creates an audit trail for design decisions.
